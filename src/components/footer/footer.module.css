@@ -1,0 +1,20 @@
+.footer{
+  padding: var(--padding-max);
+  text-align: center;
+  background-color: var(--color-secondary-background); 
+  border-radius: 2rem;
+  margin: var(--margin-min);
+  margin-top: 0;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow);
+
+}
+
+.text{
+  padding: var(--padding-max);
+  border-radius: 1rem;
+}
+
+.footer svg{
+  color: var(--color-accent);
+}

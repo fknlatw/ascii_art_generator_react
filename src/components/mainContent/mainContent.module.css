@@ -1,0 +1,8 @@
+.mainContent{
+  display: grid;
+  grid-template-columns: 2fr 4fr;
+  max-width: var(--app-width);
+  gap: 0.25rem;
+  margin: 0 auto;
+  width: 98%;
+}
