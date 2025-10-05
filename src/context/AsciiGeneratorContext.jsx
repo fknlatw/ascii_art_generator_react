@@ -1,4 +1,5 @@
 import { createContext, useState, useRef } from "react";
+import html2canvas from "html2canvas";
 
 export const AsciiGeneratorContext = createContext();
 
@@ -142,6 +143,31 @@ export const AsciiGeneratorProvider = ({ children }) => {
     navigator.clipboard.writeText(text);
   };
 
+  const saveAsImage = async () => {
+    const preview = document.getElementById("preview");
+    const element = document.getElementById('asciiOutput');
+    console.log(controls)
+    preview.style.overflow = "visible";
+    element.style.overflow = "visible";
+    element.style.borderRadius = "none";
+    element.style.fontSize = "20px";
+    
+    const canvas = await html2canvas(element, {
+      backgroundColor: '#212529',
+      scale: 2, // Для лучшего качества
+    });
+    
+    const link = document.createElement('a');
+    link.download = 'ascii-art.png';
+    link.href = canvas.toDataURL();
+    link.click();
+
+    element.style.fontSize = `${controls.charSize}px`;
+    preview.style.overflow = "hidden";
+    element.style.overflow = "auto";
+    element.style.borderRadius = "1rem";
+  }
+
   const value = {
     controls,
     setControls,
@@ -151,7 +177,8 @@ export const AsciiGeneratorProvider = ({ children }) => {
     asciiOutput,
     handleCopy,
     preview, 
-    setPreviewImage
+    setPreviewImage,
+    saveAsImage
   };
   return (
     <AsciiGeneratorContext.Provider value={value}>

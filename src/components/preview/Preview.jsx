@@ -7,7 +7,7 @@ export const Preview = () => {
   
 
   return (
-    <div className={styles.preview}>
+    <div id="preview" className={styles.preview}>
       <div className={styles.previewTitle}>
         <h3>Предпросмотр ASCII Art</h3>
         <span id="charCount">

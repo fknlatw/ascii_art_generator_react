@@ -4,7 +4,7 @@ import { useContext, useState } from "react";
 import { AsciiGeneratorContext } from "../../context/AsciiGeneratorContext";
 
 export const Controls = () => {
-  const { controls, setControls, handleGenerate, handleCopy, setPreviewImage, preview } = useContext(AsciiGeneratorContext);
+  const { controls, setControls, handleGenerate, handleCopy, setPreviewImage, preview, saveAsImage } = useContext(AsciiGeneratorContext);
 
   
 
@@ -127,7 +127,7 @@ export const Controls = () => {
 
       <button id="generateBtn" onClick={()=>handleGenerate()}>Сгенерировать ASCII Art</button>
       <button id="copyBtn" onClick={()=>handleCopy()}>Копировать в буфер обмена</button>
-      <button id="saveBtn">Сохранить как изображение</button>
+      <button id="saveBtn" onClick={()=>saveAsImage()}>Сохранить как изображение</button>
     </div>
   );
 };
