@@ -37,3 +37,9 @@
   border: 2px solid var(--color-border);
   padding: var(--padding-min);
 }
+
+@media (max-width: 720px) {
+  .controls{
+    grid-row: 2;
+  }
+}

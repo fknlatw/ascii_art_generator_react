@@ -6,3 +6,9 @@
   margin: 0 auto;
   width: 98%;
 }
+
+@media (max-width: 720px) {
+  .mainContent{
+    grid-template-columns: 1fr;
+  }
+}
