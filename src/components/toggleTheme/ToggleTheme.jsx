@@ -9,11 +9,11 @@ export const ToggleTheme = () => {
   return (
     <button onClick={()=>toggleTheme()} className={styles.toggle}>
       <span 
-        
         className={`${styles.wrapper} ${theme==="light"? styles.active : ""}`}
       >
         <BsSun />
       </span>
+      
       <span 
         className={`${styles.wrapper} ${theme==="dark"? styles.active : ""}`}
       >

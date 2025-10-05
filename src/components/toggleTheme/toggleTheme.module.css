@@ -12,7 +12,9 @@
   color: var(--color-primary-text);
   align-items: space-between;
 }
-
+.toggle:hover{
+  background-color: var(--color-secondary-background)
+}
 .wrapper{
   padding: 0.25rem;
   border-radius: 0.25rem;

@@ -6,6 +6,7 @@ export const MainContent = () => {
   return (
     <main className={styles.mainContent}>
       <Controls />
+      
       <Preview />
     </main>
   )

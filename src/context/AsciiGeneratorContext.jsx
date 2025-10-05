@@ -20,6 +20,7 @@ export const AsciiGeneratorProvider = ({ children }) => {
   });
   
   const asciiOutput = useRef();
+  const copyButtonRef = useRef();
 
   const [asciiArt, setAsciiArt] = useState("");
 
@@ -29,7 +30,21 @@ export const AsciiGeneratorProvider = ({ children }) => {
     detailed: "·:!7?$W#@",
     simple: " .:",
   };
+
   const [preview, setPreview] = useState("");
+
+  const showMessage = (message, type) => {
+    setMessage({
+      message,
+      type,
+    });
+    setTimeout(() => {
+      setMessage({
+        message: "",
+        type: "",
+      });
+    }, 2000);
+  }
 
   const setPreviewImage = (e) => {
     if (e.target.files && e.target.files[0]) {
@@ -47,12 +62,11 @@ export const AsciiGeneratorProvider = ({ children }) => {
 
   const handleGenerate = () => {
     if (!controls.file) {
-      setMessage({ type: "error", message: "загрузите изображение" });
+      showMessage("загрузите изображение", "error");
       return;
     }
 
     const width = parseInt(controls.gridWidth);
-    const charSize = parseInt(controls.charSize);
     let chars = "";
 
     if (controls.charSet === "custom") {
@@ -70,12 +84,13 @@ export const AsciiGeneratorProvider = ({ children }) => {
     )
       .then((ascii) => {
         setAsciiArt(ascii);
+        showMessage("Успешная генерация", "success")
       })
       .catch((error) => {
-        setMessage({
-          type: "error",
-          message: "Ошибка при генерации",
-        });
+        showMessage(
+          `Ошибка при генерации ${error}`,
+          "error"
+        );
       });
   };
 
@@ -119,7 +134,6 @@ export const AsciiGeneratorProvider = ({ children }) => {
 
             const charIndex = Math.floor(brightness * (chars.length - 1));
             const char = chars[charIndex];
-            console.log(chars[charIndex]);
 
             if (colorMode === "color") {
               asciiArt += `<span style="color: rgb(${r}, ${g}, ${b})">${char}</span>`;
@@ -138,23 +152,38 @@ export const AsciiGeneratorProvider = ({ children }) => {
   };
 
   const handleCopy = () => {
+    if(!asciiArt){
+      showMessage("Сгенерируйте изображение", "error");
+      return;
+    }
     const text = asciiOutput.current.textContent;
-    console.log(text);
     navigator.clipboard.writeText(text);
+    copyButtonRef.current.innerHTML = "Скопировано!";
+    showMessage("Скопировано!", "success");
+    return setTimeout(()=>{
+      copyButtonRef.current.innerHTML = "Копировать в буфер обмена";
+    },2000)
   };
 
   const saveAsImage = async () => {
+    if(!asciiArt) {
+      showMessage(
+        "Сгенерируйте изображение",
+        "error"
+      );
+      return;
+    }
     const preview = document.getElementById("preview");
     const element = document.getElementById('asciiOutput');
-    console.log(controls)
     preview.style.overflow = "visible";
     element.style.overflow = "visible";
     element.style.borderRadius = "none";
     element.style.fontSize = "20px";
     
+
     const canvas = await html2canvas(element, {
       backgroundColor: '#212529',
-      scale: 2, // Для лучшего качества
+      scale: 2,
     });
     
     const link = document.createElement('a');
@@ -178,7 +207,9 @@ export const AsciiGeneratorProvider = ({ children }) => {
     handleCopy,
     preview, 
     setPreviewImage,
-    saveAsImage
+    saveAsImage,
+    message,
+    copyButtonRef,
   };
   return (
     <AsciiGeneratorContext.Provider value={value}>

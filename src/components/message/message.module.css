@@ -1,0 +1,30 @@
+.message{
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 300px;
+  height: 4rem;
+  background-color: var(--color-surface);
+  
+  border-radius: 1rem;
+}
+
+.message:has(> .error){
+  border: 1px solid red;
+}
+.message:has(> .success){
+  border: 1px solid green;
+}
+
+.error{
+  color: red;
+  text-align: center;
+}
+
+.success{
+  color: green;
+  text-align: center;
+}
